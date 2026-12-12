@@ -15,7 +15,6 @@ cask "dispatcher" do
   # The CLI-only formula keanuharrell/tap/dispatch also installs bin/dispatch;
   # Homebrew 7 casks can only declare conflicts with other casks, so brew
   # reports the clash when linking instead.
-  depends_on macos: ">= :catalina"
 
   app "Dispatcher.app"
   binary "#{appdir}/Dispatcher.app/Contents/MacOS/dispatch"
