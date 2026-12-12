@@ -1,0 +1,44 @@
+cask "dispatcher" do
+  version "0.1.0"
+  sha256 "43f6972fa4fac068d7aff74ada3c0c24b824501aa9146a243c9417438d6e15fd"
+
+  url "https://github.com/keanuharrell/dispatcher/releases/download/v#{version}/Dispatcher-#{version}-universal.dmg",
+      verified: "github.com/keanuharrell/dispatcher/"
+  name "Dispatcher"
+  desc "AI-native, local-first HTTP workbench with a browser bridge"
+  homepage "https://dispatche.rs/"
+
+  livecheck do
+    url :url
+    strategy :github_latest
+  end
+
+  # Both put `dispatch` in the prefix's bin.
+  conflicts_with formula: "keanuharrell/tap/dispatch"
+  depends_on macos: ">= :catalina"
+
+  app "Dispatcher.app"
+  binary "#{appdir}/Dispatcher.app/Contents/MacOS/dispatch"
+
+  # Stop the background daemon (it would otherwise exit on idle) before the
+  # app, and the dispatch binary inside it, are removed.
+  uninstall early_script: {
+              executable:   "#{appdir}/Dispatcher.app/Contents/MacOS/dispatch",
+              args:         ["daemon", "stop"],
+              must_succeed: false,
+            },
+            quit:         "rs.dispatche.Dispatcher"
+
+  # Secrets live in the login keychain (services "dispatcher:*"); remove them
+  # with Keychain Access.
+  zap trash: [
+    "~/Library/Application Support/BraveSoftware/Brave-Browser/NativeMessagingHosts/rs.dispatche.dispatcher.json",
+    "~/Library/Application Support/Chromium/NativeMessagingHosts/rs.dispatche.dispatcher.json",
+    "~/Library/Application Support/dispatcher",
+    "~/Library/Application Support/Google/Chrome/NativeMessagingHosts/rs.dispatche.dispatcher.json",
+    "~/Library/Application Support/Microsoft Edge/NativeMessagingHosts/rs.dispatche.dispatcher.json",
+    "~/Library/Caches/rs.dispatche.Dispatcher",
+    "~/Library/Preferences/rs.dispatche.Dispatcher.plist",
+    "~/Library/Saved Application State/rs.dispatche.Dispatcher.savedState",
+  ]
+end
