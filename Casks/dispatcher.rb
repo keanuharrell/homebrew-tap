@@ -1,6 +1,6 @@
 cask "dispatcher" do
-  version "0.1.0"
-  sha256 "43f6972fa4fac068d7aff74ada3c0c24b824501aa9146a243c9417438d6e15fd"
+  version "0.1.1"
+  sha256 "89399fe9e3477c0bd7ef2282e58809eecd8b27525db560b4307113b275d4bd9c"
 
   url "https://github.com/keanuharrell/dispatcher/releases/download/v#{version}/Dispatcher-#{version}-universal.dmg"
   name "Dispatcher"

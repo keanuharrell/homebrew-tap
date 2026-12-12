@@ -10,23 +10,23 @@ class Dispatch < Formula
 
   on_macos do
     on_arm do
-      url "https://github.com/keanuharrell/dispatcher/releases/download/v0.1.0/dispatch-0.1.0-aarch64-apple-darwin.tar.gz"
-      sha256 "ae1949c8313b4eb6511a2ba0d501d38aaf7b98ba0503760e3ae9d1a2863897a4"
+      url "https://github.com/keanuharrell/dispatcher/releases/download/v0.1.1/dispatch-0.1.1-aarch64-apple-darwin.tar.gz"
+      sha256 "01295dd14f47dbfed02fcf7333809f8d1a85d594856f5b0e30670d8de2f00bf1"
     end
     on_intel do
-      url "https://github.com/keanuharrell/dispatcher/releases/download/v0.1.0/dispatch-0.1.0-x86_64-apple-darwin.tar.gz"
-      sha256 "d6ff12efb2977912d7d9ecc41c6f28f11503290addf8c37e5db97bd6d9a41341"
+      url "https://github.com/keanuharrell/dispatcher/releases/download/v0.1.1/dispatch-0.1.1-x86_64-apple-darwin.tar.gz"
+      sha256 "4c14c0e1b3747afc7581b0ccccaaa86847a9c1d966fd4ac1dc16de8ae4571215"
     end
   end
 
   on_linux do
     on_arm do
-      url "https://github.com/keanuharrell/dispatcher/releases/download/v0.1.0/dispatch-0.1.0-aarch64-unknown-linux-gnu.tar.gz"
-      sha256 "9a907e7043478799d176116fb58c93ec03f96e7471e34cd4f6b9017d338d4af1"
+      url "https://github.com/keanuharrell/dispatcher/releases/download/v0.1.1/dispatch-0.1.1-aarch64-unknown-linux-gnu.tar.gz"
+      sha256 "3ffaf992014f372f371c860d0e97e0b89c966efbdd8bd55ce39c7982daa8b73d"
     end
     on_intel do
-      url "https://github.com/keanuharrell/dispatcher/releases/download/v0.1.0/dispatch-0.1.0-x86_64-unknown-linux-gnu.tar.gz"
-      sha256 "3d35bfb22cb7a03ad37693addac2adcddaec5c6438893960259952922076bb2e"
+      url "https://github.com/keanuharrell/dispatcher/releases/download/v0.1.1/dispatch-0.1.1-x86_64-unknown-linux-gnu.tar.gz"
+      sha256 "3b283dd4050966e4e67f2353ac3477e7c3129d5ce90651d8b153cd6c5ea0e72e"
     end
   end
 
